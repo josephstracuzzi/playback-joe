@@ -4,7 +4,10 @@ const { app, BrowserWindow } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
-const args = process.argv.slice(process.argv.indexOf(__filename) + 1).filter(a => !a.startsWith('--'));
+// The arguments after this script's own path (given relative or absolute, with / or \)
+const self = process.argv.findIndex(a => { try { return path.resolve(a) === __filename; } catch (e) { return false; } });
+if (self === -1) { console.error('render-svg: could not find the script path in the command line'); process.exit(1); }
+const args = process.argv.slice(self + 1).filter(a => !a.startsWith('--'));
 const [svgPath, outPath, widthArg] = args;
 const targetWidth = parseInt(widthArg, 10) || 2400;
 
